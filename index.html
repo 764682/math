@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>さんすう デジタルプリント</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; background-color: #f0f9ff; }
+        .card { background: white; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; padding: 20px; }
+        .number-btn { width: 50px; height: 50px; font-size: 24px; border-radius: 10px; background: #e0f2fe; transition: all 0.2s; }
+        .number-btn:active { transform: scale(0.9); background: #7dd3fc; }
+        .answer-box { width: 60px; height: 60px; border: 3px solid #0369a1; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold; color: #0369a1; vertical-align: middle; }
+        .hanamaru { color: #e11d48; font-size: 24px; font-weight: bold; display: none; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-2xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-blue-800">さんすう けいさん</h1>
+            <p class="text-gray-600">えを みて、こたえを えらぼう！</p>
+        </header>
+
+        <!-- Question 1 -->
+        <div class="card" id="q1">
+            <div class="mb-4 text-lg">① 🍎が 3つあります。2つ もらいました。</div>
+            <div class="text-4xl mb-6 tracking-widest text-center">
+                🍎🍎🍎 <span class="text-2xl text-gray-400">＋</span> 🍎🍎
+            </div>
+            <div class="flex items-center justify-center gap-4 text-2xl font-bold">
+                3 ＋ 2 ＝ <div class="answer-box" id="ans1">?</div>
+                <span class="hanamaru" id="maru1">💮 せいかい！</span>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="card" id="q2">
+            <div class="mb-4 text-lg">② 🚗が 5だいあります。1だい きました。</div>
+            <div class="text-4xl mb-6 tracking-widest text-center">
+                🚗🚗🚗🚗🚗 <span class="text-2xl text-gray-400">＋</span> 🚗
+            </div>
+            <div class="flex items-center justify-center gap-4 text-2xl font-bold">
+                5 ＋ 1 ＝ <div class="answer-box" id="ans2">?</div>
+                <span class="hanamaru" id="maru2">💮 せいかい！</span>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="card" id="q3">
+            <div class="mb-4 text-lg">③ 🍪が 5こあります。3こ たべました。</div>
+            <div class="text-4xl mb-6 tracking-widest text-center">
+                🍪🍪🍪🍪🍪 <span class="text-2xl text-gray-400">→</span> (❌❌❌)
+            </div>
+            <div class="flex items-center justify-center gap-4 text-2xl font-bold">
+                5 － 3 ＝ <div class="answer-box" id="ans3">?</div>
+                <span class="hanamaru" id="maru3">💮 せいかい！</span>
+            </div>
+        </div>
+
+        <!-- Number Pad -->
+        <div class="fixed bottom-0 left-0 w-full bg-white border-t-2 border-blue-200 p-4 shadow-lg">
+            <div class="max-w-2xl mx-auto">
+                <p class="text-center text-sm mb-2 text-blue-600 font-bold">すうじを おしてね</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button class="number-btn" onclick="inputNum(1)">1</button>
+                    <button class="number-btn" onclick="inputNum(2)">2</button>
+                    <button class="number-btn" onclick="inputNum(3)">3</button>
+                    <button class="number-btn" onclick="inputNum(4)">4</button>
+                    <button class="number-btn" onclick="inputNum(5)">5</button>
+                    <button class="number-btn" onclick="inputNum(6)">6</button>
+                    <button class="number-btn" onclick="inputNum(7)">7</button>
+                    <button class="number-btn" onclick="inputNum(8)">8</button>
+                    <button class="number-btn" onclick="inputNum(9)">9</button>
+                    <button class="number-btn" onclick="inputNum(0)">0</button>
+                    <button class="number-btn bg-red-100 w-24" onclick="clearAns()">けす</button>
+                </div>
+                <button class="w-full mt-4 bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 text-xl" onclick="checkAnswers()">こたえあわせ</button>
+            </div>
+        </div>
+        
+        <div class="h-48"></div> <!-- Spacer for number pad -->
+    </div>
+
+    <script>
+        let activeQuestion = 1;
+        const answers = { 1: 5, 2: 6, 3: 2 };
+
+        // カードをクリックして入力先を選択
+        document.querySelectorAll('.card').forEach((card, index) => {
+            card.addEventListener('click', () => {
+                activeQuestion = index + 1;
+                document.querySelectorAll('.card').forEach(c => c.classList.remove('ring-4', 'ring-blue-400'));
+                card.classList.add('ring-4', 'ring-blue-400');
+            });
+        });
+
+        // 最初のカードを選択状態にする
+        document.getElementById('q1').classList.add('ring-4', 'ring-blue-400');
+
+        function inputNum(num) {
+            const box = document.getElementById(`ans${activeQuestion}`);
+            box.innerText = num;
+        }
+
+        function clearAns() {
+            const box = document.getElementById(`ans${activeQuestion}`);
+            box.innerText = '?';
+            document.getElementById(`maru${activeQuestion}`).style.display = 'none';
+        }
+
+        function checkAnswers() {
+            for (let i = 1; i <= 3; i++) {
+                const userAns = document.getElementById(`ans${i}`).innerText;
+                const maru = document.getElementById(`maru${i}`);
+                if (parseInt(userAns) === answers[i]) {
+                    maru.style.display = 'inline';
+                } else {
+                    maru.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
